@@ -15,7 +15,7 @@
   "min_hourly_usd": 40,
   "min_salary_usd": 80000,
   "headline": "Operations leader who builds AI automations: lead finders, outreach agents and dashboards for small businesses.",
-  "summary": "Regional manager for 2 Pump It Up locations and a 50-person team (+15% regional sales, -20% stock shortages, +25% repeat business from a loyalty program I launched). I now build AI tools with Claude and Python: a working real-estate deal finder that pulls listings and county records, ranks deals, writes personal outreach emails and tracks everything in a dashboard. Industrial Design degree (Kean University, 2023), Adobe Creative Suite, bilingual English/Spanish.",
+  "summary": "Regional manager for 2 Pump It Up locations (2016-2026) and a 50-person team (+15% regional sales, -20% stock shortages, +25% repeat business from a loyalty program I launched). I now build AI tools with Claude and Python: a working real-estate deal finder that pulls listings and county records, ranks deals, writes personal outreach emails and tracks everything in a dashboard. Industrial Design degree (Kean University, 2023), Adobe Creative Suite, bilingual English/Spanish.",
   "portfolio": [
     {
       "name": "AI Deal Finder",
@@ -146,5 +146,14 @@
     "physician",
     "attorney"
   ],
-  "weekends_off": true
+  "weekends_off": true,
+  "locations_order": [
+    "remote",
+    "New Jersey",
+    "Houston"
+  ],
+  "references": [
+    "Pump It Up owner",
+    "Avenue Steak House owner"
+  ]
 }
