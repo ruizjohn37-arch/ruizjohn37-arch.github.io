@@ -4,8 +4,8 @@
   "at": "2026-11-24T16:47"
  },
  "him-duct-manager-post-order-ux-ai-automation": {
-  "status": "applied",
-  "at": "2026-11-23T15:19"
+  "status": "rejected",
+  "at": "2026-12-01T23:44"
  },
  "rok-1137686": {
   "status": "drafted",
@@ -46,5 +46,9 @@
  "wwr-keeper-security-customer-success-manager": {
   "status": "drafted",
   "at": "2026-11-23T15:20"
+ },
+ "indeed-peerless-umbrella-sr-ops-manager": {
+  "status": "rejected",
+  "at": "2026-12-01T23:44"
  }
 }
