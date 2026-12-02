@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shop</title>
+<meta name="description" content="Digital downloads, merch and more. Secure checkout.">
+<style>
+  :root { --ink:#14213d; --muted:#5b6475; --bg:#ffffff; --soft:#f3f6fb; --line:#dde3ee; --accent:#0a7d4f; --accent-ink:#ffffff; }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) { --ink:#eef2f8; --muted:#a6afbf; --bg:#0f1420; --soft:#171e2d; --line:#2a3346; --accent:#2fbf7f; --accent-ink:#06150e; }
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; font:16px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; color:var(--ink); background:var(--bg); }
+  .wrap { max-width:1080px; margin:0 auto; padding:0 16px; }
+  header { padding:22px 0 18px; border-bottom:1px solid var(--line); }
+  h1 { margin:0; font-size:clamp(26px,4.5vw,36px); }
+  header p { margin:4px 0 0; color:var(--muted); }
+  .tabs { display:flex; gap:8px; flex-wrap:wrap; padding:18px 0 6px; }
+  .tab { font:inherit; font-size:15px; font-weight:600; padding:8px 14px; border-radius:999px; border:1px solid var(--line); background:var(--bg); color:var(--ink); cursor:pointer; }
+  .tab[aria-pressed="true"] { background:var(--ink); color:var(--bg); border-color:var(--ink); }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(230px,1fr)); gap:18px; padding:14px 0 40px; }
+  .card { border:1px solid var(--line); border-radius:14px; overflow:hidden; display:flex; flex-direction:column; background:var(--bg); }
+  .card[hidden] { display:none; }
+  .pic { aspect-ratio:1/1; background:var(--soft); display:grid; place-items:center; color:var(--muted); font-size:42px; }
+  .pic img { width:100%; height:100%; object-fit:cover; display:block; }
+  .body { padding:14px; display:flex; flex-direction:column; gap:6px; flex:1; }
+  .kind { font-size:12px; font-weight:700; letter-spacing:.04em; text-transform:uppercase; color:var(--muted); }
+  .name { margin:0; font-size:18px; line-height:1.3; }
+  .desc { margin:0; color:var(--muted); font-size:15px; flex:1; }
+  .row { display:flex; align-items:center; justify-content:space-between; gap:10px; margin-top:8px; }
+  .price { font-size:20px; font-weight:800; font-variant-numeric:tabular-nums; }
+  .buy { font-weight:700; text-decoration:none; padding:10px 16px; border-radius:9px; background:var(--accent); color:var(--accent-ink); white-space:nowrap; }
+  .empty { padding:50px 0; text-align:center; color:var(--muted); }
+  footer { border-top:1px solid var(--line); padding:20px 0 30px; color:var(--muted); font-size:14px; }
+  footer a { color:inherit; }
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <h1 id="storeName">Shop</h1>
+  <p id="tagline">Digital downloads, merch and more.</p>
+</div></header>
+
+<main class="wrap">
+  <div class="tabs" id="tabs" hidden></div>
+  <div class="grid" id="grid"></div>
+  <p class="empty" id="empty" hidden>New products are coming soon. Check back shortly.</p>
+</main>
+
+<footer><div class="wrap">
+  <span id="foot">Secure checkout. Digital items are delivered right after payment.</span>
+  <span id="contact"></span>
+</div></footer>
+
+<script>
+(function () {
+  var KINDS = { digital: { label: "Digital", icon: "⬇" }, merch: { label: "Merch", icon: "👕" }, dropship: { label: "Products", icon: "📦" } };
+  var grid = document.getElementById("grid"), tabs = document.getElementById("tabs");
+  // Allow https/http links or plain relative paths only (no javascript:, data:, //host).
+  function safeUrl(u) {
+    if (typeof u !== "string" || !(u = u.trim()) || /REPLACE_ME/.test(u)) return "";
+    if (/^https?:\/\//i.test(u)) return u;
+    return /^[a-z][\w+.-]*:/i.test(u) || u.indexOf("//") === 0 ? "" : u;
+  }
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+  function money(p) { var n = Number(p); return isFinite(n) ? "$" + (n % 1 ? n.toFixed(2) : n.toFixed(0)) : String(p); }
+
+  function card(p) {
+    var k = KINDS[p.type] || KINDS.dropship;
+    var c = el("article", "card"); c.dataset.type = p.type;
+    var pic = el("div", "pic");
+    var img = safeUrl(p.image);
+    if (img) { var i = document.createElement("img"); i.src = img; i.alt = p.name; i.loading = "lazy"; pic.appendChild(i); }
+    else pic.textContent = k.icon;
+    var b = el("div", "body");
+    b.appendChild(el("span", "kind", k.label));
+    b.appendChild(el("h2", "name", p.name));
+    if (p.description) b.appendChild(el("p", "desc", p.description));
+    var row = el("div", "row");
+    row.appendChild(el("span", "price", money(p.price)));
+    var a = el("a", "buy", p.button || "Buy now");
+    a.href = p.buy_url; a.rel = "noopener"; a.target = "_blank";
+    row.appendChild(a); b.appendChild(row);
+    c.appendChild(pic); c.appendChild(b);
+    return c;
+  }
+
+  function filter(type) {
+    Array.prototype.forEach.call(tabs.children, function (t) { t.setAttribute("aria-pressed", t.dataset.type === type); });
+    Array.prototype.forEach.call(grid.children, function (c) { c.hidden = type !== "all" && c.dataset.type !== type; });
+  }
+
+  fetch("products.json", { cache: "no-store" })
+    .then(function (r) { return r.ok ? r.json() : {}; })
+    .then(function (data) {
+      var s = data.store || {};
+      if (s.name) { document.getElementById("storeName").textContent = s.name; document.title = s.name; }
+      if (s.tagline) document.getElementById("tagline").textContent = s.tagline;
+      if (s.contact_email) {
+        var c = document.getElementById("contact"), a = el("a", null, s.contact_email);
+        a.href = "mailto:" + s.contact_email; c.append(" Questions? ", a);
+      }
+      var list = (data.products || []).filter(function (p) { return p && p.live === true && p.name && safeUrl(p.buy_url); });
+      if (!list.length) { document.getElementById("empty").hidden = false; return; }
+      list.forEach(function (p) { grid.appendChild(card(p)); });
+      var types = Object.keys(KINDS).filter(function (t) { return list.some(function (p) { return p.type === t; }); });
+      if (types.length > 1) {
+        ["all"].concat(types).forEach(function (t) {
+          var b = el("button", "tab", t === "all" ? "All" : KINDS[t].label);
+          b.type = "button"; b.dataset.type = t; b.onclick = function () { filter(t); };
+          tabs.appendChild(b);
+        });
+        tabs.hidden = false; filter("all");
+      }
+    })
+    .catch(function () { document.getElementById("empty").hidden = false; });
+})();
+</script>
+</body>
+</html>

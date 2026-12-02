@@ -1,0 +1,39 @@
+{
+  "store": {
+    "name": "John Ruiz Shop",
+    "tagline": "Digital downloads, merch and more.",
+    "contact_email": ""
+  },
+  "products": [
+    {
+      "live": false,
+      "type": "digital",
+      "name": "Example: Wholesaling Script Pack",
+      "description": "Call, text and email scripts for reaching motivated home sellers. PDF download.",
+      "price": 19,
+      "image": "",
+      "buy_url": "https://buy.stripe.com/REPLACE_ME",
+      "button": "Buy & download"
+    },
+    {
+      "live": false,
+      "type": "merch",
+      "name": "Example: Logo T-Shirt",
+      "description": "Printed and shipped to you when you order.",
+      "price": 24,
+      "image": "",
+      "buy_url": "https://REPLACE_ME.printify.me/",
+      "button": "Choose size"
+    },
+    {
+      "live": false,
+      "type": "dropship",
+      "name": "Example: Product",
+      "description": "Ships directly from the supplier.",
+      "price": 29.99,
+      "image": "",
+      "buy_url": "https://REPLACE_ME.myshopify.com/products/example",
+      "button": "Buy now"
+    }
+  ]
+}
