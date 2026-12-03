@@ -1,0 +1,5 @@
+# Private: Google login files and your actual receipts. Never commit these.
+credentials.json
+token.json
+receipts/
+__pycache__/
