@@ -9,7 +9,11 @@
   "merchants": {
     "H-E-B": ["Fetch", "Ibotta"],
     "Kroger": ["Fetch", "Ibotta"],
+    "ShopRite": ["Fetch", "Ibotta"],
     "Costco": ["Fetch"],
+    "Popeyes": ["Fetch"],
+    "Papa John's": ["Fetch"],
+    "Best Buy": ["Fetch"],
     "Target": ["Fetch", "Ibotta"],
     "Walmart": ["Fetch", "Ibotta"],
     "Home Depot": ["Fetch"],
