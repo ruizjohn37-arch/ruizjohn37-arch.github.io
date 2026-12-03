@@ -16,6 +16,7 @@ John Ruiz runs two businesses from this site and often asks from his phone, some
 | `shop/` | **Online store** for digital products, print-on-demand merch and dropship items. Products live in `shop/products.json`; one shows only with `"live": true` and a real `buy_url` (Stripe Payment Link, Printify Pop-Up Store or Shopify link). Setup steps in `shop/README.md`. |
 | `flip/` | **Flip Checker**, Amazon arbitrage deal calculator. |
 | `videos/` | Short 9:16 MP4 clips for both pages. See below. |
+| `receipt-harvester/` | Python script John runs on his own computer: finds receipts in Gmail, saves PDFs, logs which rewards apps fit. Not part of the website. Has its own `README.md`. Never commit `credentials.json`, `token.json` or `receipts/`. |
 | `deal-finder/` | Python CLI for wholesaling (rank listings, owner records, outreach emails, dashboard). Has its own `README.md`; read that only for deal-finder work. |
 
 ## Adding a video (the common task)

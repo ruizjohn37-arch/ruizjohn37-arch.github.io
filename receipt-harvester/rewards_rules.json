@@ -1,0 +1,44 @@
+{
+  "_note": "Starting point only. Check each app for which stores it really accepts, then edit. Merchant names are matched against the sender name, sender address and subject.",
+
+  "subject_keywords": [
+    "receipt", "order", "invoice", "purchase",
+    "thank you for your purchase", "your trip with", "payment confirmation"
+  ],
+
+  "merchants": {
+    "H-E-B": ["Fetch", "Ibotta"],
+    "Kroger": ["Fetch", "Ibotta"],
+    "Costco": ["Fetch"],
+    "Target": ["Fetch", "Ibotta"],
+    "Walmart": ["Fetch", "Ibotta"],
+    "Home Depot": ["Fetch"],
+    "Lowe's": ["Fetch"],
+    "CVS": ["Fetch", "Ibotta"],
+    "Walgreens": ["Fetch", "Ibotta"],
+    "McDonald's": ["Fetch"],
+    "Taco Bell": ["Fetch"],
+    "Whataburger": ["Fetch"],
+    "DoorDash": ["Fetch"],
+    "Instacart": ["Fetch", "Ibotta"],
+    "Uber": ["Fetch"],
+    "Shell": ["Fetch", "Upside"],
+    "BP": ["Fetch", "Upside"],
+    "Exxon": ["Fetch", "Upside"],
+    "Chevron": ["Fetch", "Upside"]
+  },
+
+  "default_apps": ["Fetch"],
+
+  "_forward_note": "Optional. Put an email address next to an app ONLY if that app gives you an official receipt-forwarding address, or use your own receipt inbox. Blank = no email is sent.",
+  "forward_addresses": {
+    "Fetch": "",
+    "Ibotta": "",
+    "Upside": "",
+    "Rakuten": "",
+    "ReceiptPal": ""
+  },
+
+  "_drive_note": "Optional. Paste a Google Drive folder ID to also upload every receipt there. Blank = off.",
+  "drive_folder_id": ""
+}
